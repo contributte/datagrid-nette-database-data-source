@@ -188,7 +188,10 @@ final class NetteDatabaseDataSourceTest extends TestCase
 		$s = new NetteDatabaseDataSource($this->db, 'SELECT * FROM user');
 		$rc = new ReflectionClass(get_class($s));
 		$rp = $rc->getProperty('data');
-		$rp->setAccessible(true);
+		if (PHP_VERSION_ID < 80100) {
+			$rp->setAccessible(true);
+		}
+
 		$rp->setValue($s, $data);
 
 		Assert::same($data, $s->getData());
